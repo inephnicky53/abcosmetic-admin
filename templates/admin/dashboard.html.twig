@@ -1,0 +1,307 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}{% endblock %}
+
+{% block main %}
+<style>
+    :root {
+        --color-primary: #105D38;
+        --color-secondary: #E21D1D;
+        --color-bg-soft: #f8f9fa;
+        --color-border: #e9ecef;
+        --color-text-muted: #6c757d;
+        
+        /* Muted palette */
+        --muted-info: #e3f2fd;
+        --muted-info-text: #0c5460;
+        --muted-info-border: #bee5eb;
+        
+        --muted-success: #e8f5e9;
+        --muted-success-text: #155724;
+        --muted-success-border: #c3e6cb;
+        
+        --muted-warning: #fffde7;
+        --muted-warning-text: #856404;
+        --muted-warning-border: #ffeeba;
+        
+        --muted-danger: #ffebee;
+        --muted-danger-text: #721c24;
+        --muted-danger-border: #f5c6cb;
+    }
+
+    .welcome-header {
+        background: #fff;
+        border: 1px solid var(--color-border);
+        color: #333;
+        padding: 40px;
+        border-radius: 20px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+    }
+    .welcome-header h1 {
+        font-size: 2.2rem;
+        font-weight: 600;
+        margin: 0;
+        color: var(--color-primary);
+    }
+    .welcome-header p {
+        font-size: 1.1rem;
+        color: var(--color-text-muted);
+        margin-top: 10px;
+    }
+    
+    .quick-actions {
+        display: flex;
+        gap: 15px;
+        margin-top: 25px;
+    }
+    .quick-actions .btn {
+        border-radius: 12px;
+        font-weight: 500;
+        padding: 12px 24px;
+        transition: all 0.2s ease;
+        border: 1px solid var(--color-border);
+        background: #fff;
+        color: #444;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .quick-actions .btn:hover {
+        background: var(--color-bg-soft);
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+        transform: translateY(-2px);
+    }
+
+    .dashboard-card {
+        background: #fff;
+        border-radius: 20px;
+        border: 1px solid var(--color-border);
+        padding: 25px;
+        display: flex;
+        align-items: center;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        color: inherit;
+        height: 100%;
+    }
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.05);
+        border-color: var(--color-primary);
+    }
+    .dashboard-card .icon-container {
+        width: 60px;
+        height: 60px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 20px;
+        font-size: 24px;
+        border: 1px solid transparent;
+    }
+    
+    .card-info .icon-container { background-color: var(--muted-info); color: var(--muted-info-text); border-color: var(--muted-info-border); }
+    .card-success .icon-container { background-color: var(--muted-success); color: var(--muted-success-text); border-color: var(--muted-success-border); }
+    .card-warning .icon-container { background-color: var(--muted-warning); color: var(--muted-warning-text); border-color: var(--muted-warning-border); }
+    .card-danger .icon-container { background-color: var(--muted-danger); color: var(--muted-danger-text); border-color: var(--muted-danger-border); }
+
+    .dashboard-card h3 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0;
+        color: #2d3436;
+    }
+    .dashboard-card p {
+        font-size: 0.95rem;
+        color: var(--color-text-muted);
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 500;
+    }
+
+    .latest-card {
+        background: #fff;
+        border-radius: 20px;
+        border: 1px solid var(--color-border);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+        height: 100%;
+    }
+    .latest-card .card-header {
+        background: transparent;
+        border-bottom: 1px solid var(--color-border);
+        padding: 20px 25px;
+    }
+    .latest-card .card-title {
+        font-weight: 600;
+        color: var(--color-primary);
+        margin: 0;
+    }
+    
+    .list-group-item {
+        border: none;
+        padding: 18px 25px;
+        border-bottom: 1px solid var(--color-border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: background 0.2s ease;
+    }
+    .list-group-item:last-child {
+        border-bottom: none;
+    }
+    .list-group-item:hover {
+        background-color: var(--color-bg-soft);
+    }
+    
+    .item-main {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    .item-img {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        object-fit: cover;
+        border: 1px solid var(--color-border);
+    }
+    .item-title {
+        font-weight: 600;
+        color: #333;
+        text-decoration: none;
+    }
+    .item-title:hover {
+        color: var(--color-primary);
+    }
+    .item-date {
+        font-size: 0.85rem;
+        color: var(--color-text-muted);
+    }
+    
+    .badge {
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-weight: 500;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        border: 1px solid transparent;
+    }
+    .badge-success { background: var(--muted-success); color: var(--muted-success-text); border-color: var(--muted-success-border); }
+    .badge-secondary { background: var(--color-bg-soft); color: var(--color-text-muted); border-color: var(--color-border); }
+    .badge-warning { background: var(--muted-warning); color: var(--muted-warning-text); border-color: var(--muted-warning-border); }
+</style>
+
+<div class="welcome-header">
+    <h1>Bonjour, {{ user.fullName }} !</h1>
+    <p>Prêt à gérer votre boutique aujourd'hui ? Voici un aperçu de votre activité.</p>
+    <div class="quick-actions">
+        <a href="{{ newProductUrl }}" class="btn">
+            <i class="fas fa-plus-circle"></i>
+            Nouveau Produit
+        </a>
+        <a href="{{ newNewsUrl }}" class="btn">
+            <i class="fas fa-pen"></i>
+            Écrire un Article
+        </a>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-lg-3 col-md-6 mb-4">
+        <a href="{{ ea_url().setController('App\\Controller\\Admin\\ProductCrudController').setAction('index') }}" class="dashboard-card card-info">
+            <div class="icon-container"><i class="fas fa-shopping-cart"></i></div>
+            <div class="card-content">
+                <h3>{{ totalProducts }}</h3>
+                <p>Produits</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-3 col-md-6 mb-4">
+        <a href="{{ ea_url().setController('App\\Controller\\Admin\\NewsCrudController').setAction('index') }}" class="dashboard-card card-success">
+            <div class="icon-container"><i class="fas fa-newspaper"></i></div>
+            <div class="card-content">
+                <h3>{{ totalNews }}</h3>
+                <p>Actualités</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-3 col-md-6 mb-4">
+        <a href="{{ ea_url().setController('App\\Controller\\Admin\\TestimonialCrudController').setAction('index') }}" class="dashboard-card card-warning">
+            <div class="icon-container"><i class="fas fa-quote-left"></i></div>
+            <div class="card-content">
+                <h3>{{ totalTestimonials }}</h3>
+                <p>Témoignages</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-3 col-md-6 mb-4">
+        <a href="{{ ea_url().setController('App\\Controller\\Admin\\UserCrudController').setAction('index') }}" class="dashboard-card card-danger">
+            <div class="icon-container"><i class="fas fa-user"></i></div>
+            <div class="card-content">
+                <h3>{{ totalUsers }}</h3>
+                <p>Utilisateurs</p>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="latest-card">
+            <div class="card-header">
+                <h3 class="card-title">Articles Récents</h3>
+            </div>
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush">
+                    {% for news in latestNews %}
+                        <div class="list-group-item">
+                            <div class="item-main">
+                                <img src="{{ asset('uploads/news/' ~ news.image) }}" alt="{{ news.title }}" class="item-img">
+                                <div>
+                                    <a href="{{ ea_url().setController('App\\Controller\\Admin\\NewsCrudController').setAction('edit').setEntityId(news.id) }}" class="item-title">{{ news.title }}</a>
+                                    <div class="item-date">{{ news.publishedAt|date('d M Y') }}</div>
+                                </div>
+                            </div>
+                            <span class="badge badge-{{ news.published ? 'success' : 'secondary' }}">
+                                {{ news.published ? 'En ligne' : 'Brouillon' }}
+                            </span>
+                        </div>
+                    {% else %}
+                        <div class="p-4 text-center text-muted italic">Aucun article pour le moment.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="latest-card">
+            <div class="card-header">
+                <h3 class="card-title">Derniers Témoignages</h3>
+            </div>
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush">
+                    {% for testimonial in latestTestimonials %}
+                        <div class="list-group-item">
+                            <div class="item-main">
+                                <div>
+                                    <a href="{{ ea_url().setController('App\\Controller\\Admin\\TestimonialCrudController').setAction('edit').setEntityId(testimonial.id) }}" class="item-title">{{ testimonial.name }}</a>
+                                    <div class="item-date italic">"{{ testimonial.content|slice(0, 50) }}..."</div>
+                                </div>
+                            </div>
+                            <span class="badge badge-{{ testimonial.isApproved ? 'success' : 'warning' }}">
+                                {{ testimonial.isApproved ? 'Approuvé' : 'En attente' }}
+                            </span>
+                        </div>
+                    {% else %}
+                        <div class="p-4 text-center text-muted italic">Aucun témoignage reçu.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
